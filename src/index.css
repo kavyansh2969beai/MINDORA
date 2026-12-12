@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Outfit:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Core Palette — Warm Academic Atelier */
+  --ink: #132238;
+  --ink-soft: #223654;
+  --paper: #f4efe6;
+  --paper-deep: #eae2d4;
+  --surface: #fffdf9;
+  --surface-subtle: #faf6ee;
+  --muted: #5a6a79;
+  --muted-soft: #7b8a97;
+  --line: #e2d7c7;
+  --line-strong: #cfc1ae;
+
+  /* Brand & Semantic Accents */
+  --accent: #c45c26;
+  --accent-hover: #ad4d1c;
+  --accent-soft: #f5dfd2;
+  --sea: #2b6d78;
+  --sea-soft: #dceff1;
+  --success: #2a7856;
+  --success-soft: #ddf2e7;
+  --warning: #c86d1f;
+  --warning-soft: #faebd7;
+  --danger: #b92b27;
+  --danger-soft: #fde8e7;
+  --purple: #6b4ea3;
+  --purple-soft: #efeafd;
+
+  /* Elevation & Geometry */
+  --radius-xl: 20px;
+  --radius-lg: 16px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+  --shadow-xs: 0 1px 2px rgba(19, 34, 56, 0.04);
+  --shadow: 0 1px 2px rgba(19, 34, 56, 0.04), 0 8px 24px rgba(19, 34, 56, 0.05);
+  --shadow-md: 0 6px 20px rgba(19, 34, 56, 0.08), 0 2px 6px rgba(19, 34, 56, 0.04);
+  --shadow-lg: 0 20px 52px rgba(19, 34, 56, 0.14);
+
+  /* Layout & Type */
+  --sidebar-width: 252px;
+  --navbar-height: 68px;
+  --font-sans: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', 'Georgia', serif;
+  --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f3eee4;
+  --ink-soft: #d9cebc;
+  --paper: #0e1824;
+  --paper-deep: #142131;
+  --surface: #172738;
+  --surface-subtle: #1c2f44;
+  --muted: #98adbf;
+  --muted-soft: #768b9d;
+  --line: #273c52;
+  --line-strong: #36506b;
+
+  --accent: #e47d48;
+  --accent-hover: #f08c59;
+  --accent-soft: #38251d;
+  --sea: #6cc5ce;
+  --sea-soft: #183640;
+  --success: #64cf98;
+  --success-soft: #173528;
+  --warning: #eba052;
+  --warning-soft: #362817;
+  --danger: #f28b86;
+  --danger-soft: #3b1d20;
+  --purple: #b59df0;
+  --purple-soft: #282242;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 12px 28px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+.hero-title {
+  font-family: var(--font-serif);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-soft);
+}
+/* Disable text selection across the entire application */
+#root,
+#root * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  cursor: default;
+}
+
+/* Keep interactive elements clickable */
+#root button,
+#root a,
+#root [role="button"],
+#root [role="tab"],
+#root button *,
+#root a *,
+#root [role="button"] *,
+#root [role="tab"] * {
+  cursor: pointer;
+}
+
+/* Allow normal text interaction inside form fields */
+#root input,
+#root textarea,
+#root select,
+#root [contenteditable="true"] {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: text;
+}
+
+/* Disabled buttons */
+#root button:disabled {
+  cursor: not-allowed;
+}

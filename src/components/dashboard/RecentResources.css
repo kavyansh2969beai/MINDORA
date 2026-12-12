@@ -1,0 +1,250 @@
+/* ==========================================
+   RECENT RESOURCES
+   ========================================== */
+
+.recent-resources {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Header */
+
+.resources-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.resources-header h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.resources-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.resources-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--sea);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background var(--ease), border-color var(--ease);
+}
+
+.resources-view-all:hover {
+  background: var(--sea-soft);
+  border-color: var(--sea);
+}
+
+/* Scrollable resource list */
+
+.recent-resources .resources-list {
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+  max-height: 420px;
+  min-height: 0;
+  margin-top: 4px;
+  padding-right: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* Webkit scrollbar */
+
+.recent-resources .resources-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.recent-resources .resources-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recent-resources .resources-list::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
+}
+
+.recent-resources .resources-list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-soft);
+}
+
+/* Individual resource */
+
+.resource-item {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 13px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  border-radius: 10px;
+  transition: background var(--ease);
+}
+
+.resource-item:last-child {
+  border-bottom: none;
+}
+
+.resource-item:hover {
+  background: var(--paper);
+}
+
+/* Resource icons */
+
+.resource-icon {
+  width: 40px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.resource-icon--pdf {
+  background: var(--danger-soft);
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.resource-icon--ppt {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.resource-icon--doc {
+  background: var(--sea-soft);
+  border-color: transparent;
+  color: var(--sea);
+}
+
+.resource-icon--img {
+  background: var(--purple-soft);
+  border-color: transparent;
+  color: var(--purple);
+}
+
+/* Resource details */
+
+.resource-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.resource-details h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Resource badges */
+
+.resource-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.resource-format,
+.resource-category {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.resource-format {
+  background: var(--sea-soft);
+  color: var(--sea);
+}
+
+.resource-category {
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+/* Empty state */
+
+.resources-empty {
+  min-height: 220px;
+  padding: 32px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--muted);
+}
+
+.resources-empty-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.resources-empty h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.resources-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .recent-resources .resources-list {
+    height: 380px;
+    max-height: 380px;
+  }
+
+  .resource-badges {
+    display: none;
+  }
+}

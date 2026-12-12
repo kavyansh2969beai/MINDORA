@@ -1,0 +1,377 @@
+/* ==========================================================
+   MINDORA — SHARED APPLICATION SHELL & UI PRIMITIVES
+   ========================================================== */
+
+:root {
+  --bg-primary: var(--paper);
+  --bg-secondary: var(--surface);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --border-color: var(--line);
+  --hover-bg: var(--paper-deep);
+}
+
+/* ==========================================
+   APP SHELL LAYOUT (ALL AUTHENTICATED PAGES)
+   ========================================== */
+
+.mindora-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(1100px 440px at 100% -8%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%),
+    radial-gradient(800px 420px at 20% 100%, color-mix(in srgb, var(--sea) 5%, transparent), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.mindora-shell--fixed {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.mindora-sidebar-slot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  z-index: 120;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mindora-shell-main {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mindora-shell--fixed .mindora-shell-main {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mindora-shell-content {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px 32px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mindora-shell-overlay {
+  display: none;
+}
+
+/* ==========================================
+   SHARED PAGE HEADER
+   ========================================== */
+
+.mindora-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.mindora-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mindora-page-header h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.mindora-page-header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+/* ==========================================
+   SHARED BUTTONS & INTERACTIVE ELEMENTS
+   ========================================== */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background var(--ease),
+    color var(--ease),
+    border-color var(--ease),
+    transform var(--ease),
+    box-shadow var(--ease);
+}
+
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ui-btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.ui-btn-primary:hover:not(:disabled) {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.ui-btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.ui-btn-secondary:hover:not(:disabled) {
+  background: var(--paper-deep);
+  border-color: var(--line-strong);
+}
+
+.ui-btn-ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+.ui-btn-ghost:hover:not(:disabled) {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.ui-btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.ui-btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.ui-btn-sm {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: var(--radius-xs);
+}
+
+.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+
+.ui-icon-btn:hover:not(:disabled) {
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+/* ==========================================
+   SHARED SURFACES, ALERTS & MODALS
+   ========================================== */
+
+.ui-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.ui-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ui-alert--error {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 28%, transparent);
+  color: var(--danger);
+}
+
+.ui-alert--success {
+  background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 28%, transparent);
+  color: var(--success);
+}
+
+.ui-alert-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.ui-alert-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.ui-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(14, 24, 36, 0.56);
+  backdrop-filter: blur(6px);
+  animation: uiFadeIn 160ms ease-out;
+}
+
+.ui-modal {
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  animation: uiModalUp 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes uiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uiModalUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   FORM CONTROLS
+   ========================================== */
+
+.mindora-shell input[type="text"],
+.mindora-shell input[type="email"],
+.mindora-shell input[type="password"],
+.mindora-shell input[type="date"],
+.mindora-shell input[type="search"],
+.mindora-shell textarea,
+.mindora-shell select {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* ==========================================
+   RESPONSIVE SHELL BREAKPOINTS
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .mindora-shell-content {
+    padding: 22px 20px 44px;
+  }
+}
+
+@media (max-width: 820px) {
+  .mindora-sidebar-slot {
+    transform: translateX(-105%);
+  }
+
+  .mindora-sidebar-slot.sidebar-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mindora-shell-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .mindora-shell-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(14, 24, 36, 0.52);
+    backdrop-filter: blur(2px);
+    animation: uiFadeIn 160ms ease-out;
+  }
+}
+
+@media (max-width: 520px) {
+  .mindora-shell-content {
+    padding: 16px 14px 36px;
+    gap: 16px;
+  }
+}
